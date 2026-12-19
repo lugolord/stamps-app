@@ -10,6 +10,7 @@ import UserFoundCard from '../components/admin/UserFoundCard'
 export default function Admin () {
   const [search, setSearch] = useState('')
   const [stamps, setStamps] = useState(0)
+  const [dni, setDni] = useState('')
   const [username, setUsername] = useState('')
   const [error, setError] = useState(false)
   const { user } = useAuth()
@@ -43,6 +44,7 @@ export default function Admin () {
     if (client) {
       setStamps(client?.stampsCount)
       setUsername(client?.name)
+      setDni(search)
       return
     }
 
@@ -104,9 +106,9 @@ export default function Admin () {
                 handleAddStamp={handleAddStamp}
                 handleResetStamps={handleResetStamps}
                 maxStamps={maxStamps}
-                search={search}
                 stamps={stamps}
                 username={username}
+                dni={dni}
               />
             ) : ''}
           </div>

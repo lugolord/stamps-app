@@ -1,20 +1,20 @@
 type Props = {
-  search: string
   username: string
   stamps: number
   maxStamps: number
+  dni: string
   handleAddStamp: () => void
   handleResetStamps: () => void
 }
 
-function UserFoundCard ({ search, username, stamps, maxStamps, handleAddStamp, handleResetStamps } : Props) {
+function UserFoundCard ({ username, dni, stamps, maxStamps, handleAddStamp, handleResetStamps } : Props) {
   return (
     <div className="bg-[#FAF7F2] p-5 rounded-xl border border-[#E3D9CC]">
       <div className="flex items-center justify-between mb-4">
         <div className="flex items-center gap-3">
           <div>
             <h4 className="font-bold text-[#1C130D] text-sm leading-tight">{username}</h4>
-            <p className="text-xs text-[#8C7A6B]">ID: #{search}</p>
+            <p className="text-xs text-[#8C7A6B]">ID: #{dni}</p>
           </div>
         </div>
         <div className="text-right">
