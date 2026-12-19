@@ -18,7 +18,6 @@ export async function getUserByDni (dni: string) {
   if (docSnap.exists()) {
     return docSnap.data()
   } else {
-    console.log("¡El documento no existe!")
     return docSnap.data()
   }
 }
@@ -55,7 +54,6 @@ export async function resetStamps (dni: string) {
     await updateDoc(userDocRef, {
       stampsCount: 0
     })
-    console.log("Documento actualizado con éxito")
   } catch (error) {
     console.error("Error al actualizar:", error)
   }
