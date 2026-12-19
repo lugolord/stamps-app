@@ -11,6 +11,7 @@ export default function Admin () {
   const [search, setSearch] = useState('')
   const [stamps, setStamps] = useState(0)
   const [username, setUsername] = useState('')
+  const [error, setError] = useState(false)
   const { user } = useAuth()
   const maxStamps = 5
 
@@ -36,8 +37,16 @@ export default function Admin () {
 
   const handleClick = async () => {
     const client = await getUserByDni(search)
-    setStamps(client?.stampsCount)
-    setUsername(client?.name)
+
+    if (error) setError(false)
+    
+    if (client) {
+      setStamps(client?.stampsCount)
+      setUsername(client?.name)
+      return
+    }
+
+    setError(true)
   }
 
   if (!user) {
@@ -86,7 +95,11 @@ export default function Admin () {
               </div>
             </div>
 
-            {username ? (
+            {error ? (
+              <p>Usuario no encontrado</p>
+            ) : ''}
+
+            {username && !error ? (
               <UserFoundCard 
                 handleAddStamp={handleAddStamp}
                 handleResetStamps={handleResetStamps}
