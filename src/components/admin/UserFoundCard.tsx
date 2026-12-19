@@ -4,9 +4,10 @@ type Props = {
   stamps: number
   maxStamps: number
   handleAddStamp: () => void
+  handleResetStamps: () => void
 }
 
-function UserFoundCard ({ search, username, stamps, maxStamps, handleAddStamp } : Props) {
+function UserFoundCard ({ search, username, stamps, maxStamps, handleAddStamp, handleResetStamps } : Props) {
   return (
     <div className="bg-[#FAF7F2] p-5 rounded-xl border border-[#E3D9CC]">
       <div className="flex items-center justify-between mb-4">
@@ -34,7 +35,7 @@ function UserFoundCard ({ search, username, stamps, maxStamps, handleAddStamp } 
       <button
         onClick={handleAddStamp}
         disabled={stamps >= maxStamps}
-        className="mb-3 w-full bg-[#1C130D] hover:bg-[#332318] text-white py-3 px-4 rounded-xl font-medium text-sm flex items-center justify-center gap-2 transition-colors disabled:opacity-50"
+        className="cursor-pointer mb-3 w-full bg-[#1C130D] hover:bg-[#332318] text-white py-3 px-4 rounded-xl font-medium text-sm flex items-center justify-center gap-2 transition-colors disabled:opacity-50"
       >
         <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" strokeWidth="2">
           <path strokeLinecap="round" strokeLinejoin="round" d="M12 9v6m3-3H9m12 0a9 9 0 11-18 0 9 9 0 0118 0z" />
@@ -43,11 +44,11 @@ function UserFoundCard ({ search, username, stamps, maxStamps, handleAddStamp } 
       </button>
 
       <button
-        onClick={handleAddStamp}
+        onClick={handleResetStamps}
         disabled={stamps !== maxStamps}
-        className="w-full bg-[#1C130D] hover:bg-[#332318] text-white py-3 px-4 rounded-xl font-medium text-sm flex items-center justify-center gap-2 transition-colors disabled:opacity-50"
+        className="w-full cursor-pointer bg-[#1C130D] hover:bg-[#332318] text-white py-3 px-4 rounded-xl font-medium text-sm flex items-center justify-center gap-2 transition-colors disabled:opacity-50"
       >
-        reclamar cafe gratis!
+        Reclamar cafe gratis!
       </button>
     </div>
   )

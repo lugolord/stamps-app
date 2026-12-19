@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { useAuth } from '../hooks/useAuth'
 import { login } from '../firebase/auth'
-import { getUserByDni, addStamp } from '../firebase/db'
+import { getUserByDni, addStamp, resetStamps } from '../firebase/db'
 import AdminSidebar from '../components/admin/AdminSidebar'
 import AdminCreateUser from '../components/admin/AdminCreateUser'
 import AdminLogin from '../components/admin/AdminLogin'
@@ -19,6 +19,11 @@ export default function Admin () {
       setStamps(stamps + 1)
       addStamp(search)
     }
+  }
+
+  const handleResetStamps = () => {
+    resetStamps(search)
+    setStamps(0)
   }
 
   const handleAdminLogin = (e: React.SubmitEvent<HTMLFormElement>) => {
@@ -84,6 +89,7 @@ export default function Admin () {
             {username ? (
               <UserFoundCard 
                 handleAddStamp={handleAddStamp}
+                handleResetStamps={handleResetStamps}
                 maxStamps={maxStamps}
                 search={search}
                 stamps={stamps}
